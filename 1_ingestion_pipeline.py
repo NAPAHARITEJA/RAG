@@ -19,7 +19,9 @@ def load_documents(docs_path="docs"):
         raise FileNotFoundError("The directory {docs_path} does not exist. Please create it and add your company files.")
 
     #load all .txt files from the docs directory
-    loader=DirectoryLoader(path=docs_path,glob="*.txt",loader_cls=TextLoader, loader_kwargs={"encoding": "utf-8"})
+    loader=DirectoryLoader(path=docs_path,glob="*.txt",
+                           loader_cls=TextLoader,
+                            loader_kwargs={"encoding": "utf-8"})
 
     documents=loader.load()
 
